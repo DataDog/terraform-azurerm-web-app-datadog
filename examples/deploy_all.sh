@@ -26,7 +26,7 @@ location = \"eastus2\"
 name = \"$app_name\"
 resource_group_name = \"$app_name-rg\"
 subscription_id = \"$sub_id\"" > test.tfvars
-    terraform init -upgrade || { echo "failed to init $example" && continue; }
+    terraform init || { echo "failed to init $example" && continue; }
     terraform apply -auto-approve -var-file=test.tfvars -compact-warnings &
     cd ..
 done
