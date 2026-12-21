@@ -11,6 +11,7 @@ resource "azurerm_windows_web_app_slot" "this" {
   client_certificate_exclusion_paths             = try(var.client_certificate_exclusion_paths, null)
   client_certificate_mode                        = try(var.client_certificate_mode, null)
   enabled                                        = try(var.enabled, null)
+  end_to_end_tls_encryption_enabled              = try(var.end_to_end_tls_encryption_enabled, null)
   ftp_publish_basic_authentication_enabled       = try(var.ftp_publish_basic_authentication_enabled, null)
   https_only                                     = try(var.https_only, null)
   key_vault_reference_identity_id                = try(var.key_vault_reference_identity_id, null)
@@ -132,7 +133,7 @@ resource "azurerm_windows_web_app_slot" "this" {
         }
       }
       dynamic "custom_oidc_v2" {
-        for_each = try(var.auth_settings_v2.custom_oidc_v2, null) != null ? var.auth_settings_v2.custom_oidc_v2 : []
+        for_each = try([for e in var.auth_settings_v2.custom_oidc_v2 : e], [])
         content {
           client_id                     = custom_oidc_v2.value.client_id
           name                          = custom_oidc_v2.value.name
@@ -212,7 +213,7 @@ resource "azurerm_windows_web_app_slot" "this" {
     }
   }
   dynamic "connection_string" {
-    for_each = try(var.connection_string, null) != null ? var.connection_string : []
+    for_each = try([for e in var.connection_string : e], [])
     content {
       name  = connection_string.value.name
       type  = connection_string.value.type
@@ -330,7 +331,7 @@ resource "azurerm_windows_web_app_slot" "this" {
             }
           }
           dynamic "slow_request_with_path" {
-            for_each = try(var.site_config.auto_heal_setting.trigger.slow_request_with_path, null) != null ? var.site_config.auto_heal_setting.trigger.slow_request_with_path : []
+            for_each = try([for e in var.site_config.auto_heal_setting.trigger.slow_request_with_path : e], [])
             content {
               count      = slow_request_with_path.value.count
               interval   = slow_request_with_path.value.interval
@@ -339,7 +340,7 @@ resource "azurerm_windows_web_app_slot" "this" {
             }
           }
           dynamic "status_code" {
-            for_each = try(var.site_config.auto_heal_setting.trigger.status_code, null) != null ? var.site_config.auto_heal_setting.trigger.status_code : []
+            for_each = try([for e in var.site_config.auto_heal_setting.trigger.status_code : e], [])
             content {
               count             = status_code.value.count
               interval          = status_code.value.interval
@@ -360,7 +361,7 @@ resource "azurerm_windows_web_app_slot" "this" {
       }
     }
     dynamic "handler_mapping" {
-      for_each = try(var.site_config.handler_mapping, null) != null ? var.site_config.handler_mapping : []
+      for_each = try([for e in var.site_config.handler_mapping : e], [])
       content {
         arguments             = try(handler_mapping.value.arguments, null)
         extension             = handler_mapping.value.extension
@@ -368,7 +369,7 @@ resource "azurerm_windows_web_app_slot" "this" {
       }
     }
     dynamic "ip_restriction" {
-      for_each = try(var.site_config.ip_restriction, null) != null ? var.site_config.ip_restriction : []
+      for_each = try([for e in var.site_config.ip_restriction : e], [])
       content {
         action                    = try(ip_restriction.value.action, null)
         description               = try(ip_restriction.value.description, null)
@@ -380,7 +381,7 @@ resource "azurerm_windows_web_app_slot" "this" {
       }
     }
     dynamic "scm_ip_restriction" {
-      for_each = try(var.site_config.scm_ip_restriction, null) != null ? var.site_config.scm_ip_restriction : []
+      for_each = try([for e in var.site_config.scm_ip_restriction : e], [])
       content {
         action                    = try(scm_ip_restriction.value.action, null)
         description               = try(scm_ip_restriction.value.description, null)
@@ -392,13 +393,13 @@ resource "azurerm_windows_web_app_slot" "this" {
       }
     }
     dynamic "virtual_application" {
-      for_each = try(var.site_config.virtual_application, null) != null ? var.site_config.virtual_application : []
+      for_each = try([for e in var.site_config.virtual_application : e], [])
       content {
         physical_path = virtual_application.value.physical_path
         preload       = virtual_application.value.preload
         virtual_path  = virtual_application.value.virtual_path
         dynamic "virtual_directory" {
-          for_each = try(virtual_application.value.virtual_directory, null) != null ? virtual_application.value.virtual_directory : []
+          for_each = try([for e in virtual_application.value.virtual_directory : e], [])
           content {
             physical_path = try(virtual_directory.value.physical_path, null)
             virtual_path  = try(virtual_directory.value.virtual_path, null)
@@ -408,7 +409,7 @@ resource "azurerm_windows_web_app_slot" "this" {
     }
   }
   dynamic "storage_account" {
-    for_each = try(var.storage_account, null) != null ? var.storage_account : []
+    for_each = try([for e in var.storage_account : e], [])
     content {
       access_key   = storage_account.value.access_key
       account_name = storage_account.value.account_name
