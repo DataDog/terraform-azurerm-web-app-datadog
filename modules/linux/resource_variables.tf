@@ -15,7 +15,7 @@ variable "client_affinity_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should Client Affinity be enabled?
+Whether Client Affinity should be enabled.
 DESCRIPTION
 }
 
@@ -23,7 +23,7 @@ variable "client_certificate_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should Client Certificates be enabled?
+Whether Client Certificates should be enabled.
 DESCRIPTION
 }
 
@@ -31,7 +31,7 @@ variable "client_certificate_exclusion_paths" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-Paths to exclude when using client certificates, separated by ;
+Paths to exclude when using client certificates, separated by `;`.
 DESCRIPTION
 }
 
@@ -39,7 +39,7 @@ variable "client_certificate_mode" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The Client Certificate mode. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. This property has no effect when `client_certificate_enabled` is `false`. Defaults to `Required`.
+The Client Certificate mode. This property has no effect when `client_certificate_enabled` is `false`.
 DESCRIPTION
 }
 
@@ -47,7 +47,15 @@ variable "enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the Linux Web App be enabled? Defaults to `true`.
+Whether the Linux Web App should be enabled.
+DESCRIPTION
+}
+
+variable "end_to_end_tls_encryption_enabled" {
+  type        = bool
+  default     = null
+  description = <<DESCRIPTION
+Whether to enable end-to-end TLS encryption.
 DESCRIPTION
 }
 
@@ -55,7 +63,7 @@ variable "ftp_publish_basic_authentication_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
+Whether the default FTP Basic Authentication publishing profile should be enabled.
 DESCRIPTION
 }
 
@@ -63,7 +71,7 @@ variable "https_only" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the Linux Web App require HTTPS connections. Defaults to `false`.
+Whether the Linux Web App should require HTTPS connections.
 DESCRIPTION
 }
 
@@ -71,7 +79,7 @@ variable "key_vault_reference_identity_id" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
+The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
 DESCRIPTION
 }
 
@@ -79,7 +87,7 @@ variable "location" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The Azure Region where the Linux Web App should exist. Changing this forces a new Linux Web App to be created.
+The Azure Region in which to provision the resource.
 DESCRIPTION
 }
 
@@ -87,7 +95,7 @@ variable "name" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The name which should be used for this Linux Web App. Changing this forces a new Linux Web App to be created.
+The name which should be used for this Linux Web App.
 DESCRIPTION
 }
 
@@ -95,7 +103,7 @@ variable "public_network_access_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should public network access be enabled for the Web App. Defaults to `true`.
+Whether public network access should be enabled for the Web App.
 DESCRIPTION
 }
 
@@ -103,7 +111,7 @@ variable "resource_group_name" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The name of the Resource Group where the Linux Web App should exist. Changing this forces a new Linux Web App to be created.
+The name of the resource group in which to create the resource.
 DESCRIPTION
 }
 
@@ -119,7 +127,7 @@ variable "tags" {
   type        = map(string)
   default     = null
   description = <<DESCRIPTION
-A mapping of tags which should be assigned to the Linux Web App.
+A mapping of tags which should be assigned to the resource.
 DESCRIPTION
 }
 
@@ -127,7 +135,7 @@ variable "virtual_network_backup_restore_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
+Whether backup and restore operations over the linked Virtual Network are enabled.
 DESCRIPTION
 }
 
@@ -135,7 +143,7 @@ variable "virtual_network_subnet_id" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The subnet id which will be used by this Web App for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+The subnet ID which will be used by this Web App for [regional Virtual Network integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
 DESCRIPTION
 }
 
@@ -143,7 +151,7 @@ variable "vnet_image_pull_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the traffic for the image pull be routed over virtual network enabled. Defaults to `false`.
+Whether the traffic for the image pull should be routed over Virtual Network enabled.
 DESCRIPTION
 }
 
@@ -151,7 +159,7 @@ variable "webdeploy_publish_basic_authentication_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
+Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
 DESCRIPTION
 }
 
@@ -159,7 +167,7 @@ variable "zip_deploy_file" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The local path and filename of the Zip packaged application to deploy to this Linux Web App. **Note:** Using this value requires either `WEBSITE_RUN_FROM_PACKAGE=1` or `SCM_DO_BUILD_DURING_DEPLOYMENT=true` to be set on the App in `app_settings`.
+The local path and filename of the Zip packaged application to deploy to this Linux Web App.
 DESCRIPTION
 }
 
