@@ -7,7 +7,7 @@ variable "app_service_id" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The ID of the Windows Web App this Deployment Slot will be part of. Changing this forces a new Windows Web App to be created.
+The ID of the Windows Web App this Deployment Slot will be part of.
 DESCRIPTION
 }
 
@@ -23,7 +23,7 @@ variable "client_affinity_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should Client Affinity be enabled?
+Whether Client Affinity should be enabled.
 DESCRIPTION
 }
 
@@ -31,7 +31,7 @@ variable "client_certificate_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should Client Certificates be enabled?
+Whether Client Certificates should be enabled.
 DESCRIPTION
 }
 
@@ -39,7 +39,7 @@ variable "client_certificate_exclusion_paths" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-Paths to exclude when using client certificates, separated by ;
+Paths to exclude when using client certificates, separated by `;`.
 DESCRIPTION
 }
 
@@ -47,7 +47,7 @@ variable "client_certificate_mode" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The Client Certificate mode. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. This property has no effect when `client_certificate_enabled` is `false`. Defaults to `Required`.
+The Client Certificate mode. This property has no effect when `client_certificate_enabled` is `false`.
 DESCRIPTION
 }
 
@@ -55,7 +55,15 @@ variable "enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the Windows Web App Slot be enabled? Defaults to `true`.
+Whether the Windows Web App Slot should be enabled.
+DESCRIPTION
+}
+
+variable "end_to_end_tls_encryption_enabled" {
+  type        = bool
+  default     = null
+  description = <<DESCRIPTION
+Whether to enable end-to-end TLS encryption.
 DESCRIPTION
 }
 
@@ -63,7 +71,7 @@ variable "ftp_publish_basic_authentication_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
+Whether the default FTP Basic Authentication publishing profile should be enabled.
 DESCRIPTION
 }
 
@@ -71,7 +79,7 @@ variable "https_only" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the Windows Web App Slot require HTTPS connections. Defaults to `false`.
+Whether the Windows Web App Slot should require HTTPS connections.
 DESCRIPTION
 }
 
@@ -79,7 +87,7 @@ variable "key_vault_reference_identity_id" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity)
+The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity).
 DESCRIPTION
 }
 
@@ -87,7 +95,7 @@ variable "name" {
   type        = string
   nullable    = false
   description = <<DESCRIPTION
-The name which should be used for this Windows Web App Slot. Changing this forces a new Windows Web App Slot to be created.
+The name which should be used for this Windows Web App Slot.
 DESCRIPTION
 }
 
@@ -95,7 +103,7 @@ variable "public_network_access_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should public network access be enabled for the Web App. Defaults to `true`.
+Whether public network access should be enabled for the Web App.
 DESCRIPTION
 }
 
@@ -111,7 +119,7 @@ variable "tags" {
   type        = map(string)
   default     = null
   description = <<DESCRIPTION
-A mapping of tags which should be assigned to the Windows Web App Slot.
+A mapping of tags which should be assigned to the resource.
 DESCRIPTION
 }
 
@@ -119,7 +127,7 @@ variable "virtual_network_backup_restore_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
+Whether backup and restore operations over the linked Virtual Network are enabled.
 DESCRIPTION
 }
 
@@ -127,7 +135,7 @@ variable "virtual_network_image_pull_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Whether traffic for the image pull should be routed over the virtual network. Defaults to `false`.
+Whether traffic for the image pull should be routed over the Virtual Network.
 DESCRIPTION
 }
 
@@ -135,7 +143,7 @@ variable "virtual_network_subnet_id" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The subnet id which will be used by this Web App Slot for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
+The subnet ID which will be used by this Web App Slot for [regional Virtual Network integration](https://learn.microsoft.com/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
 DESCRIPTION
 }
 
@@ -143,7 +151,7 @@ variable "webdeploy_publish_basic_authentication_enabled" {
   type        = bool
   default     = null
   description = <<DESCRIPTION
-Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
+Whether the default WebDeploy Basic Authentication publishing credentials are enabled.
 DESCRIPTION
 }
 
@@ -151,7 +159,7 @@ variable "zip_deploy_file" {
   type        = string
   default     = null
   description = <<DESCRIPTION
-The local path and filename of the Zip packaged application to deploy to this Windows Web App. **Note:** Using this value requires `WEBSITE_RUN_FROM_PACKAGE=1` on the App in `app_settings`.
+The local path and filename of the Zip packaged application to deploy to this Windows Web App.
 DESCRIPTION
 }
 
